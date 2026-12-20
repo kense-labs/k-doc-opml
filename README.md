@@ -1,6 +1,6 @@
 # k-doc-opml
 
-K0260 · 大纲交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0260 · 大纲交换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 OPML 2.0 大纲 XML 解析器，校验 <opml>/<body> 包裹与 <outline text=".."/> 必填 text 属性，提取大纲节点列表。
 
@@ -11,7 +11,7 @@ OPML 2.0 大纲 XML 解析器，校验 <opml>/<body> 包裹与 <outline text="..
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import doc_opml;`：
 
 ```sh
-k add kense-labs/k-doc-opml --version "^0.1.0"
+k add kense-labs/k-doc-opml --version "^0.1.1"
 k lock
 k audit
 ```
