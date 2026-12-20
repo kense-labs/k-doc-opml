@@ -1,4 +1,4 @@
-namespace core;
+namespace doc_opml_core;
 
 import std;
 

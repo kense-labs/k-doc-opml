@@ -1,7 +1,7 @@
 namespace doc_opml;
 
 import std;
-import .internal.core;
+import .internal.doc_opml_core;
 
 struct OutlineItem {
     text: u8[..47] = "",
@@ -40,7 +40,7 @@ fn read_outline(src: const u8[:], out: OpmlFeed&) -> i64 {
             return 3;
         }
         let tag = body[st..st + close + 1];
-        let ts, te, ok_t = core::extract_attr(tag, "text=\"");
+        let ts, te, ok_t = doc_opml_core::extract_attr(tag, "text=\"");
         if !ok_t || te <= ts {
             return 2;
         }
@@ -48,7 +48,7 @@ fn read_outline(src: const u8[:], out: OpmlFeed&) -> i64 {
             return 2;
         }
         var url: u8[..63] = "";
-        let us, ue, ok_u = core::extract_attr(tag, "xmlUrl=\"");
+        let us, ue, ok_u = doc_opml_core::extract_attr(tag, "xmlUrl=\"");
         if ok_u && ue - us <= 63 {
             url = tag[us..ue];
         }
