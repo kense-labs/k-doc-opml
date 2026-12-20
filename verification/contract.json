@@ -1,0 +1,8 @@
+{
+  "scope": "OPML 2.0 大纲 XML 解析器，校验 <opml>/<body> 包裹与 <outline text=\"..\"/> 必填 text 属性，提取大纲节点列表。",
+  "domain": "覆盖合法大纲、缺失 text 属性、缺少 <body> 包裹与多节点组合共 24 组样本。",
+  "mutant": [
+    "if !ok_t || te <= ts {",
+    "if !ok_t && te <= ts {"
+  ]
+}
