@@ -35,4 +35,14 @@ fn main() {
             }
         }
     }
+    var built = doc_opml::OpmlFeed { .. };
+    var rendered = str("");
+    let ok_add = doc_opml::add_outline(built, "Feed", "https://x") && doc_opml::add_outline(built, "NoUrl", "");
+    doc_opml::format_opml(built, rendered);
+    var rt = doc_opml::OpmlFeed { .. };
+    let rc_rt = doc_opml::read_outline(rendered[..], rt);
+    let post_api = ok_add && rc_rt == 0
+        && doc_opml::find_outline(rt, "Feed") == 0
+        && doc_opml::count_with_url(rt) == 1;
+    law(idx, true, rc_rt == 0, post_api);
 }

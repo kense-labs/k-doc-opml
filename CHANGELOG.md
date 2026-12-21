@@ -2,6 +2,11 @@
 
 All notable changes to `k-doc-opml` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `find_outline`, `count_with_url`, `add_outline`, and `format_opml` public APIs with E2E tests and verification model coverage.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

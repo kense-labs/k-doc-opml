@@ -3,8 +3,12 @@
 建议导入名为 `doc_opml`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_outline(input, options) -> Result
-opml_diagnostic(error) -> Diagnostic
+read_outline(src, out) -> i64
+find_outline(feed, text) -> i64
+count_with_url(feed) -> i64
+add_outline(feed, text, url) -> bool
+format_opml(feed, out) -> void
+opml_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

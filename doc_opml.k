@@ -13,7 +13,7 @@ struct OpmlFeed {
     count: i64             = 0,
 }
 
-fn opml_diagnostic(rc: i64) -> const u8[:] {
+inline fn opml_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_opml_body"; }
     if rc == 2 { return "missing_outline_text"; }
@@ -58,6 +58,55 @@ fn read_outline(src: const u8[:], out: OpmlFeed&) -> i64 {
         }
         p = st + close + 1;
     }
-    out = next;
+    for i in next.count {
+        out.items[i & 15] = next.items[i & 15];
+    }
+    out.count = next.count;
     return 0;
+}
+
+inline fn find_outline(feed: OpmlFeed&, text: const u8[:]) -> i64 {
+    for i in feed.count {
+        if feed.items[i & 15].text[..] == text {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline fn count_with_url(feed: OpmlFeed&) -> i64 {
+    var n: i64 = 0;
+    for i in feed.count {
+        if feed.items[i & 15].url.len > 0 {
+            n += 1;
+        }
+    }
+    return n;
+}
+
+inline fn add_outline(feed: OpmlFeed&, text: const u8[:], url: const u8[:]) -> bool {
+    if feed.count >= 16 || text.len == 0 || text.len > 47 || url.len > 63 {
+        return false;
+    }
+    feed.items[feed.count & 15] = OutlineItem { text: text, url: url };
+    feed.count += 1;
+    return true;
+}
+
+fn format_opml(feed: OpmlFeed&, out: u8[>..]&) {
+    out.clear();
+    out.append("<opml version=\"2.0\"><body>");
+    for i in feed.count {
+        let it = feed.items[i & 15];
+        out.append("<outline text=\"");
+        out.append(it.text[..]);
+        out.push(34);
+        if it.url.len > 0 {
+            out.append(" xmlUrl=\"");
+            out.append(it.url[..]);
+            out.push(34);
+        }
+        out.append("/>");
+    }
+    out.append("</body></opml>");
 }
