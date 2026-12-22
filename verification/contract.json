@@ -4,5 +4,12 @@
   "mutant": [
     "if !ok_t || te <= ts {",
     "if !ok_t && te <= ts {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 25,
+    "prefix": 24,
+    "previousFull": 24,
+    "previousSource": "1f5091e8513ff4ecc95b246004335f71740b9609",
+    "preservedRowsSha256": "54f04dada793d82dd697602874b0ec72efbcd4e6e8ec53a158feb2f98ccd32aa"
+  }
 }
