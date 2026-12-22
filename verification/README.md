@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `1f5091e8513ff4ecc95b246004335f71740b9609`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f07bc06c580a869e7ce38494405d000d360756c7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为OPML 2.0 大纲 XML 解析器，校验 <opml>/<body> 包裹与 <outline text=".."/> 必填 text 属性，提取大纲节点列表。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 2 个，为假的有 22 个。
+- [独立判据及枚举](model.k) 生成 25 个观察值，期望为真的有 3 个，为假的有 22 个。
 - 输入边界为覆盖合法大纲、缺失 text 属性、缺少 <body> 包裹与多节点组合共 24 组样本。
-- 契约文件 SHA-256 为 `2eddd4d2c74984e05fd64460c32c99abb567098f18c792160829a6f529b6b197`。
+- 契约文件 SHA-256 为 `343d60256772b64d5544e9fa88c823343db5f2c2d9cd9b995d0e7ebcbeaccab4`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
-VERDICT: PASS
 states: 49 generated, 25 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=24 Evaluate=24
+VERDICT: PASS
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
 ```
 
